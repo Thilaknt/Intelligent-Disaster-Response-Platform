@@ -1,0 +1,190 @@
+import {
+  VolunteerProfileData,
+  VolunteerSkill,
+  VolunteerIncident,
+  VolunteerAssignment,
+  VolunteerNotification,
+  VolunteerActivityItem,
+} from '../types/volunteer';
+
+export const MOCK_VOLUNTEER_PROFILE: VolunteerProfileData = {
+  id: 'V-014',
+  name: 'Ananya Rao',
+  verificationStatus: 'VERIFIED',
+  trainingSummary: [
+    'Certified First Aid & CPR (Red Cross)',
+    'Community Emergency Response Team (CERT)',
+    'Flood & Water Emergency Support',
+    'Shelter Management & Relief Distribution',
+  ],
+  experienceYears: 2,
+  operatingArea: 'Tiptur Central & Riverside Sector',
+  preferredRadiusKm: 10,
+  phone: '+91 98765-11014',
+  email: 'ananya.rao.cert@resqmesh.org',
+};
+
+export const MOCK_VOLUNTEER_SKILLS: VolunteerSkill[] = [
+  {
+    id: 'skill-1',
+    name: 'First Aid & CPR',
+    category: 'First Aid',
+    status: 'VERIFIED',
+    lastVerifiedDate: '14 Aug 2026',
+    issuer: 'Indian Red Cross Society',
+  },
+  {
+    id: 'skill-2',
+    name: 'Flood Relief & Shelter Logistics',
+    category: 'Flood Relief',
+    status: 'VERIFIED',
+    lastVerifiedDate: '10 Jul 2026',
+    issuer: 'State CERT Command',
+  },
+  {
+    id: 'skill-3',
+    name: 'Community Support & Welfare Checks',
+    category: 'Community Support',
+    status: 'VERIFIED',
+    lastVerifiedDate: '01 Aug 2026',
+    issuer: 'Municipal Disaster Authority',
+  },
+  {
+    id: 'skill-4',
+    name: 'Basic Search & Collapse Recovery',
+    category: 'Search & Rescue',
+    status: 'PENDING',
+    lastVerifiedDate: 'Pending Verification',
+    issuer: 'Under Review by EOC Command',
+  },
+];
+
+export const MOCK_VOLUNTEER_INCIDENTS: VolunteerIncident[] = [
+  {
+    id: 'INC-1026',
+    title: 'Flood Relief & Community Evacuation',
+    category: 'Urban Flood',
+    priority: 'P2',
+    priorityLabel: 'P2 — HIGH',
+    locationName: 'Tiptur Riverside Colony',
+    distanceKm: 2.1,
+    coordinates: { x: 38, y: 55 },
+    peopleAffectedCount: 18,
+    activeUnitsCount: 2,
+    requiredSkills: ['First Aid', 'Community Support'],
+    isVolunteerEligible: true,
+    description: '3 feet standing water in residential colony. Elderly residents require first aid triage and shelter relocation support.',
+    reportedTimeAgo: '12 minutes ago',
+  },
+  {
+    id: 'INC-1024',
+    title: 'Commercial Building Structural Fire',
+    category: 'Commercial Fire',
+    priority: 'P1',
+    priorityLabel: 'P1 — CRITICAL',
+    locationName: 'Tiptur Industrial Complex',
+    distanceKm: 3.4,
+    coordinates: { x: 48, y: 44 },
+    peopleAffectedCount: 2,
+    activeUnitsCount: 4,
+    requiredSkills: ['Professional Fire Rescue'],
+    isVolunteerEligible: false,
+    ineligibleReason: 'Professional response required.',
+    description: 'Active structure fire with heavy toxic smoke entrapment. Strictly restricted to professional fire units.',
+    reportedTimeAgo: '4 minutes ago',
+  },
+  {
+    id: 'INC-1028',
+    title: 'Community Temporary Shelter Distribution',
+    category: 'Community Evacuation',
+    priority: 'P3',
+    priorityLabel: 'P3 — MODERATE',
+    locationName: 'Sector 3 Municipal School Ground',
+    distanceKm: 4.5,
+    coordinates: { x: 65, y: 70 },
+    peopleAffectedCount: 35,
+    activeUnitsCount: 1,
+    requiredSkills: ['Community Support', 'First Aid'],
+    isVolunteerEligible: true,
+    description: 'Assisting displaced families with food kit distribution, warm blankets, and medical triage station setup.',
+    reportedTimeAgo: '35 minutes ago',
+  },
+];
+
+export const MOCK_VOLUNTEER_ASSIGNMENT_HISTORY = [
+  {
+    assignmentId: 'VOL-2026-0038',
+    incidentId: 'INC-0992',
+    incidentTitle: 'Residential Waterlog Assistance',
+    date: '16 Aug 2026',
+    role: 'First Aid Support',
+    status: 'Completed',
+  },
+  {
+    assignmentId: 'VOL-2026-0029',
+    incidentId: 'INC-0980',
+    incidentTitle: 'Community Food Distribution',
+    date: '12 Aug 2026',
+    role: 'Community Support',
+    status: 'Completed',
+  },
+  {
+    assignmentId: 'VOL-2026-0021',
+    incidentId: 'INC-0965',
+    incidentTitle: 'Building Fire Entrapment',
+    date: '10 Aug 2026',
+    role: 'Restricted Access',
+    status: 'Professional response required',
+  },
+];
+
+export const MOCK_VOLUNTEER_NOTIFICATIONS: VolunteerNotification[] = [
+  {
+    id: 'notif-1',
+    timestamp: '11:48 AM',
+    title: 'NEW ASSISTANCE REQUEST',
+    message: 'Flood relief assistance requested 2.1 km away in Tiptur Riverside Colony.',
+    type: 'request',
+    isRead: false,
+  },
+  {
+    id: 'notif-2',
+    timestamp: '11:45 AM',
+    title: 'SKILL MATCH CONFIRMED',
+    message: 'Your verified First Aid certification matches request INC-1026.',
+    type: 'match',
+    isRead: false,
+  },
+  {
+    id: 'notif-3',
+    timestamp: '11:30 AM',
+    title: 'ASSIGNMENT UPDATE',
+    message: 'Emergency Unit FR-04 has arrived on scene at Riverside Colony.',
+    type: 'update',
+    isRead: true,
+  },
+  {
+    id: 'notif-4',
+    timestamp: 'Yesterday',
+    title: 'VERIFICATION UPDATED',
+    message: 'Your First Aid certification has been verified by Red Cross Command.',
+    type: 'verification',
+    isRead: true,
+  },
+];
+
+export const MOCK_VOLUNTEER_ACTIVITIES: VolunteerActivityItem[] = [
+  {
+    id: 'act-vol-1',
+    timestamp: '11:45 AM',
+    eventText: 'Availability status set to AVAILABLE',
+    type: 'availability',
+  },
+  {
+    id: 'act-vol-2',
+    timestamp: '11:48 AM',
+    eventText: 'Assistance request INC-1026 received and evaluated eligible',
+    incidentId: 'INC-1026',
+    type: 'request',
+  },
+];
